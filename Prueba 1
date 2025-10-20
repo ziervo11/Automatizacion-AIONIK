@@ -1,0 +1,316 @@
+import React from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Check, Zap, Workflow, Rocket, Lock, MessageSquare, Mail, Phone, MoveRight, Wrench, Building2, Globe, MessageCircle } from "lucide-react";
+
+/**
+ * Single-file React landing page – Automatización para negocios (Aionik)
+ * - TailwindCSS + shadcn/ui
+ * - Secciones: Hero, Beneficios, Servicios, Nichos, Metodología, Casos de uso, CTA/Contacto, Footer.
+ * - Copy en español, orientado a empresas de Costa Rica.
+ *
+ * Uso:
+ *  1) Copia este componente como default export en un proyecto Vite/Next.
+ *  2) Asegura Tailwind y shadcn/ui instalados.
+ *  3) Reemplaza los enlaces/acciones del formulario por tu endpoint real.
+ */
+
+// --- Util imagen segura con fallback ---
+const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"><rect width="100%" height="100%" fill="%23eef2ff"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="%2352567a">Imagen de IA/Automatización</text></svg>';
+function SafeImg({ src, alt = '', className = '' }) {
+  const [s, setS] = React.useState(src);
+  return <img src={s} alt={alt} className={className} onError={() => setS(FALLBACK_IMG)} loading="lazy" />;
+}
+
+const IMAGES = {
+  hero: "/images/ai-hero.jpg",
+  dashboard: "/images/ai-dashboard.jpg",
+  flow: "/images/automation-flow.jpg",
+  network: "/images/network-bg.jpg",
+};
+
+const BENEFITS = [
+  { icon: <Zap className="w-5 h-5" />, title: "Ahorro de tiempo", desc: "Automatiza tareas repetitivas y reduce horas operativas desde el día 1." },
+  { icon: <Lock className="w-5 h-5" />, title: "Datos seguros", desc: "Opción cloud o autoalojada con control total de datos." },
+  { icon: <Workflow className="w-5 h-5" />, title: "+1000 integraciones", desc: "Conecta CRM, ERP, WhatsApp, email, Sheets, Slack y más." },
+  { icon: <Rocket className="w-5 h-5" />, title: "Escalable", desc: "Flujos robustos con ramificaciones, errores controlados y métricas." },
+];
+
+const SERVICES = [
+  {
+    title: "Arranque Rápido",
+    points: [
+      "Analizamos tu negocio y elegimos 2–3 tareas repetitivas",
+      "Configuramos tu plataforma de automatización (cloud o en tu servidor)",
+      "Ponemos 1–2 automatizaciones en marcha",
+      "Te enseñamos a usarlas (1 hora práctica)",
+    ],
+  },
+  {
+    title: "Operación Mensual",
+    points: [
+      "Creamos 2–4 flujos nuevos al mes",
+      "Monitoreo y alertas para que no se detengan",
+      "Mejoras continuas según tus metas",
+      "Reporte simple de resultados cada mes",
+    ],
+  },
+  {
+    title: "Plan Empresa",
+    points: [
+      "Integración con tus sistemas (ERP/CRM, WhatsApp, email)",
+      "Automatizaciones para ventas, soporte y finanzas",
+      "Seguridad, roles y copias de seguridad incluidas",
+      "Soporte prioritario y plan de crecimiento",
+    ],
+  },
+];
+
+const NICHOS = [
+  { name: "Turismo y hospitalidad", hint: "Hoteles, tour operadoras, rent-a-car" },
+  { name: "E-commerce y retail", hint: "Tiendas online, marketplaces" },
+  { name: "Salud privada", hint: "Clínicas, laboratorios" },
+  { name: "Educación privada", hint: "Universidades, academias, LMS" },
+  { name: "Bienes raíces", hint: "Broker/inmobiliarias, condominios" },
+  { name: "Servicios profesionales", hint: "Contadores, legales, consultoras" },
+  { name: "Logística y aduanas", hint: "Couriers, freight forwarders" },
+  { name: "BPO/Contact centers", hint: "Soporte y ventas" },
+  { name: "Agroexportador", hint: "Café, piña, banano" },
+  { name: "Telecom/ISP", hint: "Instalaciones, soporte, cobro" },
+];
+
+const USE_CASES = [
+  {
+    title: "Leads a CRM + WhatsApp",
+    desc: "Toma formularios web, valida datos, crea lead en CRM y envía WhatsApp/Twilio de bienvenida.",
+  },
+  {
+    title: "Facturación y conciliación",
+    desc: "Sincroniza pedidos del e‑commerce con facturación y actualiza inventario en tiempo real.",
+  },
+  {
+    title: "Alertas operativas",
+    desc: "Monitorea hojas de cálculo / ERP y dispara avisos en Slack/Email cuando hay incidencias.",
+  },
+];
+
+export default function LandingAutomatizacion() {
+  const [budget, setBudget] = React.useState(250000);
+  const fmtCRC = (v) => new Intl.NumberFormat('es-CR', { style: 'currency', currency: 'CRC', maximumFractionDigits: 0 }).format(v);
+  const plan = budget < 200000 ? "Arranque Rápido" : budget < 500000 ? "Operación Mensual" : "Plan Empresa";
+  const alcance = budget < 200000 ? "1–2 automatizaciones" : budget < 500000 ? "2–4 automatizaciones/mes" : "4–8 automatizaciones/mes";
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900">
+      {/* Header */}
+      <header className="sticky top-0 z-40 w-full backdrop-blur bg-white/70 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-indigo-600 grid place-content-center text-white font-bold">A</div>
+            <span className="font-semibold">Aionik • Automatización para negocios</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#servicios" className="hover:text-indigo-600">Servicios</a>
+            <a href="#nichos" className="hover:text-indigo-600">Selecciona tu negocio</a>
+            <a href="#presupuesto" className="hover:text-indigo-600">Presupuesto</a>
+            <a href="#contacto" className="hover:text-indigo-600">Contacto</a>
+          </nav>
+          <Button className="hidden md:inline-flex" asChild>
+            <a href="#contacto">Solicitar demo</a>
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 pt-16 pb-12 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
+            Automatiza procesos y crece <span className="text-indigo-600">sin contratar más</span>
+          </h1>
+          <p className="mt-4 text-lg text-slate-700">
+            Implementamos flujos de trabajo inteligentes que integran tus sistemas (CRM, ERP, WhatsApp, email, Sheets) para reducir costos, errores y tiempos de respuesta.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button size="lg" asChild>
+              <a href="#contacto" className="flex items-center">Quiero mi demo <MoveRight className="ml-2 w-5 h-5" /></a>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <a href="https://wa.me/50670781302?text=Hola%20Aionik%2C%20quiero%20automatizar%20mi%20negocio" className="flex items-center">WhatsApp <MessageCircle className="ml-2 w-5 h-5" /></a>
+            </Button>
+          </div>
+          <div className="mt-6 flex items-center gap-6 text-sm text-slate-600">
+            <div className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600"/>Self‑host o Cloud</div>
+            <div className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600"/>+1000 integraciones</div>
+            <div className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600"/>Seguridad y auditoría</div>
+          </div>
+        </div>
+        <div className="relative">
+          {/* Collage de imágenes business/IA */}
+          <div className="grid grid-cols-2 gap-3 mb-4">
+            <SafeImg src={IMAGES.hero} />
+            <SafeImg src={IMAGES.dashboard} />
+            <SafeImg src={IMAGES.flow} />
+          </div>
+          <div className="rounded-2xl border bg-white shadow-xl p-6">
+            <div className="flex items-center gap-2 text-slate-600 mb-4"><Wrench className="w-5 h-5"/><span>Ejemplo de flujo</span></div>
+            <ol className="space-y-3 text-sm">
+              <li className="flex items-start gap-3"><span className="font-semibold">1.</span><span>Webhook recibe formulario web</span></li>
+              <li className="flex items-start gap-3"><span className="font-semibold">2.</span><span>Valida correo y normaliza datos</span></li>
+              <li className="flex items-start gap-3"><span className="font-semibold">3.</span><span>Crea lead en CRM y asigna vendedor</span></li>
+              <li className="flex items-start gap-3"><span className="font-semibold">4.</span><span>Envía WhatsApp/Twilio con bienvenida</span></li>
+              <li className="flex items-start gap-3"><span className="font-semibold">5.</span><span>Registra en Google Sheets y notifica Slack</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* Beneficios */}
+      <section className="max-w-6xl mx-auto px-4 pb-6 grid md:grid-cols-4 gap-4">
+        {BENEFITS.map((b) => (
+          <Card key={b.title} className="shadow-sm">
+            <CardHeader className="flex flex-row items-center gap-3">
+              {b.icon}
+              <CardTitle className="text-base">{b.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-slate-600">{b.desc}</CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* Confían */}
+      <section className="max-w-6xl mx-auto px-4 py-10">
+        <p className="text-sm uppercase tracking-wide text-slate-500">Confían en nosotros</p>
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-6 items-center opacity-80 grayscale">
+          <SafeImg src="/images/logos/company-1.svg" alt="Empresa 1" className="h-8 object-contain" />
+          <SafeImg src="/images/logos/company-2.svg" alt="Empresa 2" className="h-8 object-contain" />
+          <SafeImg src="/images/logos/company-3.svg" alt="Empresa 3" className="h-8 object-contain" />
+          <SafeImg src="/images/logos/company-4.svg" alt="Empresa 4" className="h-8 object-contain" />
+          <SafeImg src="/images/logos/company-5.svg" alt="Empresa 5" className="h-8 object-contain" />
+          <SafeImg src="/images/logos/company-6.svg" alt="Empresa 6" className="h-8 object-contain" />
+        </div>
+      </section>
+
+      {/* Servicios */}
+      <section id="servicios" className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-3xl font-bold">Servicios</h2>
+        <p className="text-slate-600 mt-2">Soluciones claras para empresas y negocios. Sin tecnicismos: nos enfocamos en ahorrar tiempo y costos.</p>
+        <div className="grid md:grid-cols-3 gap-6 mt-6">
+          {SERVICES.map((s) => (
+            <Card key={s.title} className="shadow-sm">
+              <CardHeader>
+                <CardTitle>{s.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  {s.points.map((p, i) => (
+                    <li key={i} className="flex items-start gap-2"><Check className="w-4 h-4 text-green-600 mt-0.5"/> {p}</li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Nichos */}
+      <section id="nichos" className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-3xl font-bold">Selecciona tu negocio</h2>
+        <p className="text-slate-600 mt-2">Elige tu sector y te mostramos ideas de automatización que ya están funcionando.</p>
+        <div className="grid sm:grid-cols-2 md:grid-cols-5 gap-4 mt-6">
+          {NICHOS.map((n) => (
+            <Card key={n.name} className="shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-base">{n.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">{n.hint}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Metodología */}
+      <section id="presupuesto" className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-3xl font-bold">Presupuesto</h2>
+        <p className="text-slate-600 mt-2">Indícanos cuánto quieres invertir para recomendarte el plan ideal.</p>
+        <div className="grid md:grid-cols-2 gap-6 mt-6">
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle>Calcula tu inversión</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <label className="text-sm text-slate-600">Presupuesto mensual (₡100.000 a ₡1.500.000)</label>
+              <input type="range" min={100000} max={1500000} step={50000} value={budget} onChange={(e)=>setBudget(parseInt(e.target.value))} className="w-full mt-3" />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-sm">
+                <div className="rounded-xl border p-3">
+                  <div className="text-slate-500">Tu presupuesto</div>
+                  <div className="text-lg font-semibold">{fmtCRC(budget)}</div>
+                </div>
+                <div className="rounded-xl border p-3">
+                  <div className="text-slate-500">Plan recomendado</div>
+                  <div className="text-lg font-semibold">{plan}</div>
+                </div>
+                <div className="rounded-xl border p-3">
+                  <div className="text-slate-500">Alcance estimado</div>
+                  <div className="text-lg font-semibold">{alcance}</div>
+                </div>
+              </div>
+              <div className="mt-4">
+                <Button asChild>
+                  <a href={`https://wa.me/50670781302?text=${encodeURIComponent('Tengo un presupuesto de ' + fmtCRC(budget) + ' para automatizar mi negocio. ¿Podemos agendar una llamada?')}`}>Quiero hablar por WhatsApp</a>
+                </Button>
+              </div>
+              <p className="text-xs text-slate-500 mt-3">* Los alcances son referenciales; definimos el detalle en un diagnóstico gratuito.</p>
+            </CardContent>
+          </Card>
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle>¿Qué incluye cada plan?</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-slate-700">
+              <ul className="space-y-2">
+                <li><strong>Arranque Rápido:</strong> 1–2 automatizaciones puntuales, capacitación y documentación.</li>
+                <li><strong>Operación Mensual:</strong> 2–4 flujos nuevos/mes, monitoreo y mejoras continuas.</li>
+                <li><strong>Plan Empresa:</strong> integraciones avanzadas, seguridad y soporte prioritario.</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* CTA contacto */}
+      <section id="contacto" className="relative max-w-6xl mx-auto px-4 py-12 overflow-hidden">
+        <SafeImg src={IMAGES.network} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/60 to-white pointer-events-none" />
+        <div className="relative rounded-2xl border bg-white p-6 shadow-sm">
+          <div className="flex items-center gap-2 text-slate-600 mb-3">
+            <MessageCircle className="w-5 h-5" />
+            <span>¿Listo para automatizar?</span>
+          </div>
+          <h3 className="text-2xl font-bold">Hablemos de tu automatización</h3>
+          <p className="text-slate-700 mt-2">
+            Aionik es un equipo ágil y multidisciplinario que convierte tareas repetitivas en flujos automáticos medibles.
+            Te ayudamos a reducir tiempos, errores y costos sin reestructurar todo tu stack.
+          </p>
+          <p className="text-slate-600 mt-2">
+            Escríbenos por WhatsApp y en 30–45 minutos identificamos 2–3 automatizaciones con impacto inmediato.
+          </p>
+          <div className="mt-5">
+            <Button size="lg" asChild>
+              <a href="https://wa.me/50670781302?text=Hola%20Aionik%2C%20quiero%20automatizar%20mi%20negocio">Contactar por WhatsApp</a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-white/70">
+        <div className="max-w-6xl mx-auto px-4 py-8 text-sm text-slate-600 flex flex-col md:flex-row gap-2 md:items-center md:justify-between">
+          <div>© {new Date().getFullYear()} Aionik. Automatización para negocios.</div>
+          <div className="flex gap-4">
+            <a href="#" className="hover:text-indigo-600">Privacidad</a>
+            <a href="#" className="hover:text-indigo-600">Términos</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
